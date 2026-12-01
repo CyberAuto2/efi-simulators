@@ -14,11 +14,15 @@ so a change pushed here shows on the website within a minute or two.
 
 Each folder's README.md has its version, notes and full change history. Releases are tagged `<folder>-v<version>`.
 
-## Putting a page on the website
-Add a Custom HTML block to the WordPress page with:
+## Putting a page on the website (Magento 2.4.7 + Amasty Blog Pro)
+In the blog post editor, add a Page Builder **HTML Code** element (the normal text editor can strip iframes) with:
 
 ```html
-<iframe src="https://philstubbs.github.io/efi-simulators/<folder>/" style="width:100%;height:900px;border:0" allow="fullscreen"></iframe>
+<iframe src="https://philstubbs.github.io/efi-simulators/<folder>/" loading="lazy" style="width:100%;height:900px;border:0" allow="fullscreen"></iframe>
 ```
+
+Magento's Content Security Policy must allow the frame: add `https://philstubbs.github.io` to `frame-src` in the
+store's `csp_whitelist.xml`, then flush the cache. The pages here carry `noindex, indexifembedded`, so search engines
+don't list the GitHub copies on their own but count them as part of the blog post that embeds them.
 
 All values and live data are simulated; nothing connects to a real ECU. Visitors' settings and files stay in their own browser.

@@ -16,7 +16,7 @@ Make your own Pro Dash screens with a mouse: move, resize and add gauges, labels
 - `README.md`: this file.
 
 ## Notes for the website
-- Search engines: the page asks not to be indexed (`noindex,nofollow`).
+- Search engines: this copy isn't listed on its own (`noindex, indexifembedded`); Google counts it as part of the website page that shows it in a frame.
 - Outside loads: Google Fonts only.
 - Settings people change are saved only in their own browser.
 

@@ -14,7 +14,7 @@ Simulator version 1.0 (Nov 30 2026). Terminator X 3.5" handheld simulator (TSLCD
 - `README.md`: this file.
 
 ## Notes for the website
-- Search engines: the page may be indexed (no robots tag).
+- Search engines: this copy isn't listed on its own (`noindex, indexifembedded`); Google counts it as part of the website page that shows it in a frame.
 - Outside loads: none.
 - Settings people change are saved only in their own browser.
 

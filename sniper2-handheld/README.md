@@ -14,7 +14,7 @@ Simulator version 1.3 (Dec 1 2026). Sniper EFI 3.5" handheld simulator (TSLCD35-
 - `README.md`: this file.
 
 ## Notes for the website
-- Search engines: the page may be indexed (no robots tag).
+- Search engines: this copy isn't listed on its own (`noindex, indexifembedded`); Google counts it as part of the website page that shows it in a frame.
 - Outside loads: none.
 - Includes the transmission (.stc) editor. It runs only in the visitor's browser; files are never uploaded.
 - Settings people change are saved only in their own browser.
