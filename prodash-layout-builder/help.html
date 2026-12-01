@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="version" content="Pro Dash Layout Builder 4.0 (Dec 1 2026)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Test site: keep it out of search engines until it goes public. -->
+<meta name="robots" content="noindex,nofollow">
+<title>Loading Your Layout</title>
+<style>
+:root{--bg:#121212;--panel:#1d1d1d;--text:#ddd;--muted:#999;--accent:#e0302c;--line:#333}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Roboto,Arial,sans-serif;padding:24px 16px}
+main{max-width:760px;margin:0 auto}
+h1{color:#fff;font-size:26px;margin:0 0 4px}h2{color:#fff;font-size:19px;margin:28px 0 8px}
+.sub{color:var(--muted);margin:0 0 20px}
+ol{padding-left:22px}li{margin:6px 0}
+b.ui{background:#2a2a2a;border:1px solid #444;border-radius:4px;padding:0 6px;font-weight:500;white-space:nowrap}
+.box{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:12px 16px;margin:16px 0}
+a{color:#7cb7ff}
+</style>
+</head>
+<body>
+<main>
+<h1>Loading your layout into the Pro Dash</h1>
+<p class="sub">For the Holley 6.86" and 12.3" Pro Dash. Each screen you design is saved as its own <code>.ini</code> layout file. Both sizes load files the same way.</p>
+
+<h2>1. Put the files on a USB stick</h2>
+<ol>
+<li>Use a USB flash drive formatted as FAT32 (most are already).</li>
+<li>Copy the <code>.ini</code> file to the <b>top folder</b> of the drive, not inside another folder. The dash only looks there.</li>
+<li>If you used <b>Download all screens (.zip)</b>, unzip it first and copy the files inside to the top folder.</li>
+<li>If you uploaded your own background picture, copy that <code>.jpg</code> file to the top folder too.</li>
+</ol>
+
+<h2>2. Import the screen on the dash</h2>
+<ol>
+<li>Plug the USB stick into the dash's USB port.</li>
+<li>Swipe left or right to the screen you want to replace.</li>
+<li>Swipe down to open the main menu and tap <b class="ui">Customize</b>, then tap <b class="ui">OK</b> on the message.</li>
+<li>Tap an empty part of the screen (not a gauge). A menu opens.</li>
+<li>Tap <b class="ui">Layout...</b> then <b class="ui">Import...</b></li>
+<li>Under Device, tap <b class="ui">USB1</b>, pick your file, and tap <b class="ui">Import</b>.</li>
+<li>If you used your own background: tap an empty spot again, choose <b class="ui">Background...</b> then <b class="ui">Change...</b>, tap <b class="ui">USB1</b>, pick the picture and tap <b class="ui">Ok</b>.</li>
+<li>Tap an empty spot once more and choose <b class="ui">Save</b>. The screen is now stored on the dash.</li>
+</ol>
+<p>Repeat step 2 for each screen. Importing replaces only the screen you're on.</p>
+
+<div class="box"><b>Switches:</b> a switch you placed controls one of the dash's solid-state relay outputs (SSR1–4). Turn that output on in the dash under <b class="ui">Configuration</b> → <b class="ui">Dash Configuration</b>, or the switch won't do anything.</div>
+
+<h2>Or: load everything at once (dash backup)</h2>
+<p><b class="ui">Download dash backup (.tgz)</b> makes one file with all your screens, your backgrounds and the inputs you set up under <b class="ui">Dash setup (I/O)</b>. It replaces everything on the dash in one step.</p>
+<ol>
+<li>On the dash, first save its current setup: <b class="ui">Utilities</b> → <b class="ui">Backup/Restore</b> → <b class="ui">Backup Configuration</b>. That way you can go back.</li>
+<li>Copy the <code>.tgz</code> file to the top folder of the USB stick and plug it into the dash.</li>
+<li>Tap <b class="ui">Utilities</b> → <b class="ui">Backup/Restore</b> → <b class="ui">Restore Configuration</b>, pick your file and tap <b class="ui">Restore</b>.</li>
+<li>Turn the dash off and on again. The new screens and inputs are used from then on.</li>
+</ol>
+<div class="box"><b>Version:</b> Pro Dash Layout Builder 4.0 (Dec 1 2026).</div>
+<div class="box"><b>Built from:</b> the factory screens, backgrounds, gauge settings and channel list come from Holley Pro Dash firmware 6.0.269 (file update-prodash-6.0.269.bin; the dash's About page shows it as "SW version 6.0 build 269").</div>
+<div class="box"><b>Dash firmware:</b> the dash backup needs Pro Dash firmware 6.0.269 or newer (Configuration &rarr; About shows the build). Older firmware can't read it. Update the dash first with Holley's free firmware download; the screen-by-screen <code>.ini</code> files work on any version.</div>
+<div class="box"><b>Test version:</b> the backup's setup has only been checked against one 6.86" dash so far.</div>
+
+<h2>Backgrounds</h2>
+<p>Click <b class="ui">Background</b> to pick the screen's background, on one screen or all of them:</p>
+<ul><li><b>Holley backgrounds</b>: the pictures that come with the dash. Many have gauge artwork printed on them for a matching factory screen.</li>
+<li><b>Plain backgrounds</b>: carbon fiber, brushed metal, hex mesh, diamond plate, stitched leather and more, with an accent colour you choose. They suit any layout.</li>
+<li><b>Your own picture</b>: any .jpg or .png, of any size. You then place it on the 1280 × 480 screen: drag it to move it, use the mouse wheel or the zoom slider to make it bigger or smaller (it keeps its shape), and <b class="ui">Fill screen</b> / <b class="ui">Fit whole picture</b> / <b class="ui">Centre</b> to snap it into place. Tick <b class="ui">Crop the picture</b> to trim its edges by dragging the yellow handles. The screen's gauges show on top so you can line the picture up with them. To change it later, open <b class="ui">Background</b> &gt; <b class="ui">Your own picture</b> &gt; <b class="ui">Move / resize the current picture</b>.</li></ul>
+<p>The dash itself can't move or zoom a background, so the builder saves exactly what you see as a 1280 × 480 picture.</p>
+<p>Plain backgrounds and your own pictures download with your screens. The Holley ones are already on the dash.</p>
+
+<h2>Working with several gauges</h2>
+<p>Shift-click gauges, or drag a box around them on empty space, to select several (Ctrl+A selects everything). Drag any one of them to move them all, or use the bar under the screen to give them all one size, line up their edges or centres, and space them evenly. Copy, paste, duplicate and delete work on the whole group.</p>
+
+<h2>Gauge faces</h2>
+<p>Click <b class="ui">Gauge faces</b> and pick a style to give every round gauge on the screen a printed face: bezel, face finish, numbers, ticks, a redline and labels. You can change the colours and materials, and, after clicking a gauge, its text, numbers and redline.</p>
+<p>The faces are saved into the screen's background picture (<code>GaugeFaces_…jpg</code>). The dash still draws the needles and live numbers on top, the same way Holley's own factory screens work. When you download a single screen, put the picture on the USB stick with the <code>.ini</code> file. The dash backup (<code>.tgz</code>) already includes it.</p>
+<p>Each gauge can also have its own style (<b class="ui">Style for this gauge</b>), for example a carbon tach with ivory small gauges. The design is saved inside the faces picture, so opening any backup that has the picture, even one made later on the dash, lets you edit the faces again.</p>
+<p class="small">To keep a needle lined up with its printed numbers, change a gauge's min, max or angles in the Gauge faces panel. Its printed scale changes with it.</p>
+
+<h2>Change the setup that's already on your dash</h2>
+<p>Already have your dash mostly set up? Bring it into the builder, change what you need, and put it back.</p>
+<ol>
+<li>On the dash: <b class="ui">Utilities</b> → <b class="ui">Backup/Restore</b> → <b class="ui">Backup Configuration</b>, saving to a USB stick.</li>
+<li>In the builder, pick your dash size and ECU at the top, then click <b class="ui">Open .ini or backup</b> and choose that <code>.tgz</code> file (or drag it onto the page).</li>
+<li>Your screens, backgrounds, inputs, outputs, shift light and the other Dash setup settings are loaded. Change what you need.</li>
+<li>Click <b class="ui">Download dash backup (.tgz)</b> and restore it on the dash as described above.</li>
+</ol>
+<p>Anything you don't change goes back to the dash exactly as it was, including settings the builder doesn't show.</p>
+
+<div class="box"><b>Tip:</b> you can practice these exact steps first in the builder. The menus that open when you click the screen are the same ones the dash shows.</div>
+
+<p><a href="index.html">← Back to the layout builder</a></p>
+</main>
+</body>
+</html>

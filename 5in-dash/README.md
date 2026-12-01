@@ -1,0 +1,44 @@
+# 5" touchscreen dash (553-200) simulator
+
+| | |
+|---|---|
+| Simulator version | 1.3 (Dec 1 2026) |
+| Built from firmware | 02.02.057 (tslcd50_02_02_0570.fwu) |
+| Live page | https://philstubbs.github.io/efi-simulators/5in-dash/ |
+
+## Note shown under the simulator
+Simulator version 1.3 (Dec 1 2026). Built from Holley 5" (553-200) firmware 02.02.057 (file tslcd50_02_02_0570.fwu), which supplies the art, menus and channel list; screen layouts are matched to the 553-200 manual pictures. Values are simulated.
+
+## Files in this folder
+- `index.html`: the simulator. One self-contained page (HTML, JavaScript and pictures).
+- `README.md`: this file.
+
+## Notes for the website
+- Search engines: the page asks not to be indexed (`noindex,nofollow`).
+- Outside loads: Google Fonts only.
+- Includes the transmission (.stc) editor. It runs only in the visitor's browser; files are never uploaded.
+- Settings people change are saved only in their own browser.
+
+## Changes
+### 1.3 (Dec 1 2026)
+- Transmission editor: selecting several cells now works. Drag across a row, Shift+click, Shift+arrow keys, click a row
+  name (or Ctrl+A in a cell, or "Select whole row") to select the whole row. Interpolate and Smooth then work on the selection.
+- The tool buttons no longer lose the selection or a number that was still being typed.
+- A line above the buttons says how many cells are selected.
+
+### 1.2 (Nov 30 2026)
+- The transmission editor is now laid out like the Terminator X PC software, so it's easier to use:
+  - Section buttons across the top (Setup, Shifts, TCC, Line Pressure, Outputs) and a page list on the left.
+  - One page at a time. Shifts and Line Pressure have a "Current Gear" picker, a graph and the numbers underneath.
+  - Drag points on the graph, or type in the table. Buttons: +1, −1, +5 %, −5 %, Set to, Interpolate, Smooth;
+    "Shift later / sooner" for a whole gear change; "Firmer / Softer" for line pressure.
+  - The shift graph shows the WOT shift speed as a dashed line.
+  - Every page has a plain-language explanation.
+  - Problems are flagged with red dots on the tab and page that has them.
+  - If the tire size or rear gear changes, one button rescales the shift and lockup tables to match.
+
+### 1.1 (Nov 30 2026)
+- New: transmission (.stc) editor panel under the screen, the same editor as in the Sniper 2 handheld simulator 1.1.
+
+### 1.0 (Nov 30 2026)
+- First version on the website. The note names the firmware it was built from: 02.02.057.

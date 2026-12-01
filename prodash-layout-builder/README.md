@@ -1,0 +1,29 @@
+# Pro Dash Layout Builder
+
+| | |
+|---|---|
+| Builder version | 4.0 (Dec 1 2026) |
+| Built from firmware | 6.0.269 (update-prodash-6.0.269.bin) |
+| Live page | https://philstubbs.github.io/efi-simulators/prodash-layout-builder/ |
+
+## What it does
+Make your own Pro Dash screens with a mouse: move, resize and add gauges, labels and switches, pick channels, colors and backgrounds (or upload your own picture), then download the layout files and load them into the dash from a USB stick. help.html explains how to load them.
+
+## Files in this folder
+- `index.html`: the builder page.
+- `help.html`: how to load the layout into the dash (the builder links to it).
+- `images/` and `content/`: pictures and files the page loads. Keep them next to `index.html`.
+- `README.md`: this file.
+
+## Notes for the website
+- Search engines: the page asks not to be indexed (`noindex,nofollow`).
+- Outside loads: Google Fonts only.
+- Settings people change are saved only in their own browser.
+
+## Changes
+### 4.0 (Dec 1 2026)
+- Same builder as zip V4 (Nov 30 2026). It's now published from GitHub, with the version shown in the toolbar and on the help page.
+- The help page names the Pro Dash firmware it was built from: 6.0.269.
+
+### V1-V3 (Oct 30 - Nov 2026)
+- Zips sent before version numbering. V1 was the first web package (Oct 30 2026).
