@@ -20,5 +20,8 @@ Simulator version 1.0 (Dec 1 2026). Holley 12.3" Pro Dash (553-111) simulator. B
 - Settings people change are saved only in their own browser.
 
 ## Changes
+### Not released yet
+- The source (`src\app.html`) now has the 6.86" LED strip code from Layout Builder 4.1. It stays hidden on this 12.3" simulator, so the published page was left at 1.0.
+
 ### 1.0 (Nov 30 2026)
 - First version on the website. The caption names the firmware it was built from: 6.0.269 (SW version 6.0 build 269).

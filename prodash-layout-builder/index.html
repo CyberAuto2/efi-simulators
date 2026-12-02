@@ -15,10 +15,11 @@ html,body{margin:0;height:100%}
 body{background:#121212;color:#ccc;font-family:Roboto,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:14px;gap:10px}
 #dev{background:linear-gradient(170deg,#2b2b2b,#0b0b0b 50%,#161616);border-radius:20px;padding:16px;box-shadow:0 18px 50px #000c,inset 0 1px 0 #ffffff14;border:1px solid #333}
 #fit{position:relative}
-#leds{display:none;align-items:center;justify-content:space-between;height:16px;margin:-6px auto 10px;padding:0 4%}
-#leds .g{display:flex;gap:2.2%;align-items:center;justify-content:center}#leds .g.mid{flex:1;gap:3.4%}#leds .g.side{width:9%;justify-content:space-between}
-#leds i{display:block;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a3a3a,#141414 70%);box-shadow:inset 0 1px 2px #000;flex:none}
-#leds i.on{box-shadow:0 0 6px 1px var(--c),0 0 14px 2px var(--c);background:radial-gradient(circle at 40% 35%,#fff 0,var(--c) 45%,var(--c) 70%)}
+#leds{display:none;align-items:center;justify-content:space-between;height:18px;margin:-7px auto 9px;padding:0 3%}
+#leds .g{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--lw,26px)*.75)}#leds .mid{width:38%;gap:0}
+#leds .gap{flex:1}
+#leds i{display:block;width:var(--lw,26px);aspect-ratio:1.7;border-radius:3px;background:linear-gradient(#2c2c2c,#121212);box-shadow:inset 0 1px 2px #000,0 0 0 1px #050505;flex:none}
+#leds i.on{background:linear-gradient(#fff 0,var(--c) 40%,var(--c) 100%);box-shadow:0 0 6px 1px var(--c),0 0 14px 2px var(--c)}
 #screen{position:absolute;left:0;top:0;width:1280px;height:480px;transform-origin:0 0;overflow:hidden;background:#000;font-family:Roboto,Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
 #cv{position:absolute;inset:0}
 #ui{position:absolute;inset:0;pointer-events:none}
@@ -159,7 +160,7 @@ body.facepanel{padding-right:350px}
 </head>
 <body>
 <div id="tb"></div>
-<div id="dev"><div id="leds" title="6.86&quot; Pro Dash built-in LEDs: 10 shift lights and warning LEDs A-D (set them up in Dash setup → Shift Light)"></div><div id="fit"><div id="screen"><canvas id="cv" width="1280" height="480"></canvas><div id="ui"></div><div id="dim"></div></div></div></div>
+<div id="dev"><div id="leds" title="6.86&quot; Pro Dash built-in LEDs: warning LEDs A-D at the ends, turn/indicator LEDs, and the 10 shift lights (set up in Dash setup → Shift Light)"></div><div id="fit"><div id="screen"><canvas id="cv" width="1280" height="480"></canvas><div id="ui"></div><div id="dim"></div></div></div></div>
 <div class="bar" id="simbar">
   <label><input type="checkbox" id="engOn" checked> Engine running</label>
   <label><input type="checkbox" id="usbIn"> USB drive plugged in</label>
@@ -361,16 +362,23 @@ function drawLayout(c,lay,opt={}){
 
 /* ================= view state ================= */
 const V={screen:'dash',navUntil:0,customize:false,sel:null,moving:null,guides:null,snapshot:null};
-/* ================= 6.86" built-in LEDs: A B | 10 shift lights | C D (553-112: 14 LEDs, the center 10 are the shift
-   light, the outer 4 are configurable warning LEDs). Behaviour is our reading of the settings: the green LEDs fill from Min
-   to Warning, the yellow from Warning to Alarm, the red from Alarm to Max; at Max the bar flashes (Main bar alarm mode).
-   Drag mode lights all 10 at Alarm. Inverted fills right to left, Outside in from both ends. ================= */
+/* ================= 6.86" built-in LEDs (553-112): left to right A B | left turn, indicator | 10 shift lights |
+   indicator, right turn | C D. The center 10 are the shift light, A-D are configurable warning LEDs, and the four next to
+   the shift bar are indicators (turn signals, high beam etc.). Behaviour is our reading of the settings: the green LEDs fill
+   from Min to Warning, the yellow from Warning to Alarm, the red from Alarm to Max; at Max the bar flashes (Main bar alarm
+   mode). Drag mode lights all 10 at Alarm. Inverted fills right to left, Outside in from both ends. A-D follow their own
+   settings (factory: A left turn, B battery, C coolant temp, D right turn). The four indicator LEDs have no settings in the
+   dash configuration we have, so they stay off. ================= */
+const LED_TIPS=['Warning LED A (factory setting: left turn input)','Warning LED B (factory setting: battery voltage)','Indicator LED (turn signal, high beam etc.)','Indicator LED (turn signal, high beam etc.)',
+  ...Array.from({length:10},(_,i)=>'Shift light '+(i+1)),'Indicator LED (turn signal, high beam etc.)','Indicator LED (turn signal, high beam etc.)','Warning LED C (factory setting: coolant temperature)','Warning LED D (factory setting: right turn input)'];
 let ledsShown=null;
 function ledsUpdate(){const box=document.getElementById('leds');if(!box)return;
   const show=S.size==='6.86'&&(V.screen==='dash'||V.screen==='customize');
   if(show!==ledsShown){ledsShown=show;box.style.display=show?'flex':'none';fit();}
   if(!show)return;
-  if(!box.children.length){const mk=n=>Array.from({length:n},()=>el('i'));box.append(el('div',{class:'g side'},...mk(2)),el('div',{class:'g mid'},...mk(10)),el('div',{class:'g side'},...mk(2)));}
+  if(!box.children.length){let n=0;const mk=k=>Array.from({length:k},()=>el('i',{title:LED_TIPS[n++]}));
+    box.append(el('div',{class:'g side'},...mk(2)),el('div',{class:'gap'}),el('div',{class:'g ind'},...mk(2)),el('div',{class:'gap'}),el('div',{class:'g mid'},...mk(10)),
+      el('div',{class:'gap'}),el('div',{class:'g ind'},...mk(2)),el('div',{class:'gap'}),el('div',{class:'g side'},...mk(2)));}
   const s=shiftState(),now=Date.now(),flash=m=>!m||Math.floor(now/[0,500,250,120][m])%2===0,col=n=>n?SL_COLORS[n-1][1]:null;
   const v=+chVal(s.ch),[mn,wn,al,mx]=s.vals.map(Number),drag=s.style===4,g=drag?0:s.counts[0],y=drag?0:s.counts[1],r=10-g-y;
   const seg=(a,b,n)=>n<=0||v<=a?0:v>=b||b<=a?n:Math.ceil((v-a)/(b-a)*n);
@@ -380,9 +388,10 @@ function ledsUpdate(){const box=document.getElementById('leds');if(!box)return;
   const set=(e,c,on)=>{e.classList.toggle('on',!!(on&&c));if(on&&c){e.style.setProperty('--c',c);e.style.opacity=bright;}else e.style.opacity=1;};
   for(let p=0;p<10;p++){let k=p,on;
     if(s.style===1){k=9-p;on=k<lit;}else if(s.style===2){const d=Math.min(p,9-p);k=d*2;on=d<Math.ceil(lit/2);}else on=p<lit;
-    set(leds[2+p],SL_COLORS[s.colors[k<g?0:k<g+y?1:2]-1][1],on);}
-  [0,1,12,13].forEach((pos,k)=>{const d=s.leds&&s.leds[k];if(!d){set(leds[pos],null,false);return;}const a=+chVal(d.ch),t=d.vals.map(Number);
+    set(leds[4+p],SL_COLORS[s.colors[k<g?0:k<g+y?1:2]-1][1],on);}
+  [0,1,16,17].forEach((pos,k)=>{const d=s.leds&&s.leds[k];if(!d){set(leds[pos],null,false);return;}const a=+chVal(d.ch),t=d.vals.map(Number);
     const z=a<=t[0]?0:a<=t[1]?1:a>=t[3]?4:a>=t[2]?3:2;set(leds[pos],col(d.colors[z]),z===2||flash(d.mode));});
+  [2,3,14,15].forEach(p=>set(leds[p],null,false)); // indicator LEDs: no settings for them in the dash configuration we have
 }
 function frame(){ledsUpdate();
   if(V.screen==='dash'||V.screen==='customize'){drawLayout(g,curLayout(),{sel:V.sel,guides:V.guides,dots:true});if(BUILDER)drawSelection(g);}
@@ -1675,7 +1684,7 @@ const out=prepLayout(lay);out.design=lay.design;out.bgData=lay.bgData;return out
 document.getElementById('engOn').onchange=e=>{engine=e.target.checked;};
 document.getElementById('usbIn').onchange=e=>{usb=e.target.checked;if(V.screen==='dash'&&UI.children.length)showNav();};
 document.getElementById('resetSim').onclick=async()=>{if(await msgBox('Reset the simulator to factory settings?\nYour edited layouts and settings in this browser will be erased.',[['Yes',true,'#3c3'],['No',false,'#c33']])){try{localStorage.removeItem(KEY);}catch(e){}S=fresh();curLayout();V.screen='dash';clearUI();firstRun();}};
-function fit(){const s=Math.min((window.innerWidth-60-(document.body.classList.contains('facepanel')?350:0))/W,(window.innerHeight-(BUILDER?document.getElementById('tb').offsetHeight+130:170)-(ledsShown?30:0))/H,1.25);document.getElementById('fit').style.cssText=`width:${W*s}px;height:${H*s}px`;const lb=document.getElementById('leds');if(lb)lb.style.width=W*s+'px';document.getElementById('screen').style.transform=`scale(${s})`;}
+function fit(){const s=Math.min((window.innerWidth-60-(document.body.classList.contains('facepanel')?350:0))/W,(window.innerHeight-(BUILDER?document.getElementById('tb').offsetHeight+130:170)-(ledsShown?30:0))/H,1.25);document.getElementById('fit').style.cssText=`width:${W*s}px;height:${H*s}px`;const lb=document.getElementById('leds');if(lb){lb.style.width=W*s+'px';lb.style.setProperty('--lw',(W*s*.023).toFixed(1)+'px');}document.getElementById('screen').style.transform=`scale(${s})`;}
 window.addEventListener('resize',fit);fit();
 async function firstRun(){if(S.seen)return;S.seen=true;persist();const r=await msgBox('New ECU found, do you want to load factory default screens for this ECU?\n\nSelect Yes unless screens have been previously loaded.  Default screens can be loaded at a later time.',[['Yes',true,'#3c3'],['No',false,'#c33']]);
   if(r===false){S.layouts[LK()]=[prepLayout({bg:'',top:{v:'10'},items:{}})];S.cfg.numLayouts=1;persist();}}
