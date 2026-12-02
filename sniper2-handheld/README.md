@@ -4,7 +4,7 @@
 |---|---|
 | Simulator version | 1.3 (Dec 1 2026) |
 | Built from firmware | 2.0.350, dated Dec 9 2024 (tslcd35st_sniper_fw_02_00_0350.fwu) |
-| Live page | https://philstubbs.github.io/efi-simulators/sniper2-handheld/ |
+| Live page | https://cyberspaceauto.github.io/efi-simulators/sniper2-handheld/ |
 
 ## Note shown under the simulator
 Simulator version 1.3 (Dec 1 2026). Sniper EFI 3.5" handheld simulator (TSLCD35-ST). Built from Holley handheld firmware 2.0.350, dated Dec 9 2024 (file tslcd35st_sniper_fw_02_00_0350.fwu). Menu text comes from the firmware. Screen artwork, layout and colors come from the screen captures in the Holley manual (199R11031). All values and live data are simulated. Tap a full-screen gauge dash to leave it.
