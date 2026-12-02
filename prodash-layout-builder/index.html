@@ -345,12 +345,14 @@ function statusLED(c,it,v){const [x,y]=it.pos,[w,h]=it.size,fg=argb(it.foregroun
   const label=T(it.numericIndicatorEnabled)&&binary&&w>=70?stateText(it.channel,v):qs(it.label);txt(c,label,cx,y+ls*.6,ls,'#ddd','center',500);}
 function shade(col){return col.replace(/rgba?\(([^)]+)\)/,(m,a)=>{const p=a.split(',').map(Number);return `rgb(${p[0]*.35|0},${p[1]*.35|0},${p[2]*.35|0})`;});}
 function stateText(ch,v){if(+ch===16)return v?'Closed Loop':'Open Loop';if(+ch===17)return v?'Learning':'Not Learn';return v>=.5?'On':'Off';}
-function rpmBar(c,it,v){ // manual p.26: green to high warning, red to high alarm, blue beyond; drawn like a photo of a real dash
-  const [x,y]=it.pos,[w,h]=it.size,mn=+it.minValue||0,mx=+it.maxValue||8000,hw=+it.maxNormal||6500,ha=+it.maxCaution||7000;
-  const n=24,top=Math.max(mx,ha+1),span=(top-mn)||1,ng=clamp(Math.round(n*(hw-mn)/span),2,n-4),nr=clamp(Math.round(n*(ha-hw)/span),1,n-ng-1),nb=n-ng-nr;
-  const d=Math.min(h*.5,w/n*.78),sag=Math.min(h*.22,d*.9),COL=['#22e022','#ff2a1a','#2f5bff'];
-  for(let i=0;i<n;i++){const z=i<ng?0:i<ng+nr?1:2,thr=z===0?mn+(hw-mn)*(i+1)/ng:z===1?hw+(ha-hw)*(i-ng+1)/nr:ha+(top-ha)*(i-ng-nr+1)/nb,lit=v>=thr-1e-9;
-    const t=(i-(n-1)/2)/((n-1)/2),cx=x+w*(i+.5)/n,cy=y+h*.55-sag*(1-t*t),col=COL[z];
+function rpmBar(c,it,v){ // "Racepak RPM Bar" (firmware). Factory layouts: steps=14 (15 bulbs), c2 green normal, c3 red high
+  // warning (maxNormal), c4 blue high alarm (maxCaution), background a faint panel. Each bulb takes the zone color of the
+  // value it stands for and lights once the reading reaches it; unlit bulbs stay faintly visible in their own color.
+  const [x,y]=it.pos,[w,h]=it.size,mn=+it.minValue||0,mx=+it.maxValue||8000,n=clamp((+it.steps||14)+1,2,40),fg=argb(it.foreground)||'#fff',bg=argb(it.background);
+  if(bg){c.fillStyle=bg;c.fillRect(x,y,w,h);}
+  const d=Math.min(h*.55,w/n*.72),sag=Math.min(h*.12,d*.5);
+  for(let i=0;i<n;i++){const val=mn+(mx-mn)*(i+1)/n,z=zone(it,val),col=(z===2?zc(it,2):zc(it,z))||zc(it,2)||'#00ff00',lit=v>=val-1e-9;
+    const t=(i-(n-1)/2)/((n-1)/2),cx=x+w*(i+.5)/n,cy=y+h*.52-sag*(1-t*t);
     c.save();
     if(lit){c.shadowColor=col;c.shadowBlur=d*.7;const gr=c.createRadialGradient(cx-d*.15,cy-d*.15,d*.05,cx,cy,d/2);gr.addColorStop(0,'#fff');gr.addColorStop(.45,col);gr.addColorStop(1,col);c.fillStyle=gr;}
     else{c.globalAlpha=.22;c.fillStyle=col;}
@@ -780,11 +782,12 @@ const TYPES=[['Analog',0],['Bargraph',1],['Bargraph Style 2',3],['Digital',2],['
 const UNVERIFIED=new Set([3,7,8]); // type numbers not used by any Holley default layout
 function newGauge(ch,type,x,y){const d=D.gdef[ch]||{min:0,max:100,lowAlarm:0,lowWarning:0,hiWarning:100,hiAlarm:100,lowAlarmEnable:'false',hiAlarmEnable:'false',steps:4,startAngle:-120,endAngle:120,numericIndicatorEnabled:'true',minPeakIndicatorEnabled:'false',maxPeakIndicatorEnabled:'false',crownEnabled:'true',unitsEnabled:'true',scaleDivisor:1,precision:0,width:200,height:200};
   const col=(D.colors[ch]||['#ff0000','#c0c000','#404040','#c0c000','#ff0000']).map(h=>String(toArgb(h.trim().slice(0,7))));
+  if(type===6)col.splice(0,5,'4278255360','4278255360','4278255360','4294901760','4278190335'); // factory RPM Bar colors: green, red at high warning, blue at high alarm
   const size={0:[d.width||300,d.height||300],4:[d.width||300,d.height||300],1:[400,79],3:[400,110],2:[220,110],6:[750,100],5:[60,70],7:[90,90],8:[320,200]}[type];
   const it={label:chLabel(ch),fontSize:'-1',pos:[0,0],size,units:chUnits(ch),precision:String(d.precision||0),minValue:String(d.min),maxValue:String(d.max),scalingDivisor:String(d.scaleDivisor||1),
-    minCaution:String(d.lowAlarm),maxCaution:String(d.hiAlarm),minNormal:String(d.lowWarning),maxNormal:String(d.hiWarning),minThresholdEnabled:d.lowAlarmEnable,maxThresholdEnabled:d.hiAlarmEnable,
+    minCaution:String(d.lowAlarm),maxCaution:String(d.hiAlarm),minNormal:String(d.lowWarning),maxNormal:String(d.hiWarning),minThresholdEnabled:d.lowAlarmEnable,maxThresholdEnabled:type===6?'true':d.hiAlarmEnable,
     minPeakEnabled:d.minPeakIndicatorEnabled,maxPeakEnabled:d.maxPeakIndicatorEnabled,numericIndicatorEnabled:d.numericIndicatorEnabled,peakReductionEnabled:'false',channel:String(ch),
-    foreground:'4294967295',background:type===0||type===4?'4278190080':'0',startAngle:String(d.startAngle),endAngle:String(d.endAngle),steps:String(type===6?0:(d.steps||4)),mtics:'1',crown:type===5?'false':d.crownEnabled,
+    foreground:'4294967295',background:type===0||type===4?'4278190080':type===6?'536870912':'0',startAngle:String(d.startAngle),endAngle:String(d.endAngle),steps:String(type===6?14:(d.steps||4)),mtics:'1',crown:type===5?'false':d.crownEnabled,
     rpmModeEnabled:ch===2?'true':'false',gaugeType:String(type),displayUnits:d.unitsEnabled,displayLabel:'true',isLED:'false',valueMult2:'0',valueMult:'1',valueMultB:'0',scaleValues:'true',orientation:'false',updateRate:'6',
     c0:col[0],c1:col[1],c2:col[2],c3:col[3],c4:col[4],wfr:'0',bm:'true',hor:'false',nnl:'5',ncl:'5',av:'0'};
   it.pos=[clamp(Math.round(x-size[0]/2),0,W-size[0]),clamp(Math.round(y-size[1]/2),0,H-size[1])];return it;}

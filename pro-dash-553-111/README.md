@@ -21,9 +21,11 @@ Simulator version 1.1 (Dec 2 2026). Holley 12.3" Pro Dash (553-111) simulator. B
 
 ## Changes
 ### 1.1 (Dec 2 2026)
-- The RPM Bar gauge now shows (before, only its selection box appeared because of a drawing error). It's drawn like
-  the dash: a gently arched row of 24 round LEDs that light left to right with RPM, green up to the high warning, red
-  up to the high alarm and blue beyond; unlit LEDs stay faintly visible in their own color.
+- The RPM Bar gauge (the firmware's "Racepak RPM Bar") now shows; before, only its selection box appeared because of a
+  drawing error. It has 15 bulbs (the gauge's Segments setting + 1; the factory screens use 15), lighting left to right
+  as RPM rises. Each bulb is colored by the gauge's own warning and alarm settings: factory screens are green, red from
+  the high warning (6500) and blue from the high alarm (7000). Unlit bulbs stay faintly visible in their own color, over
+  a faint background panel. New RPM Bars get the factory settings.
 - Thin Analog gauges now look like they do on a real Pro Dash (matched to a photo of one): a square background, a thin
   outline over the sweep with short hooks at both ends, short tick marks just inside it, and the value in the middle,
   with no scale numbers, crown, warning bands or needle. A short marker on the outline shows the value. Analog gauges
