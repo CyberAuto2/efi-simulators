@@ -22,15 +22,14 @@ Make your own Pro Dash screens with a mouse: move, resize and add gauges, labels
 
 ## Changes
 ### 4.1 (Dec 2 2026)
-- With the 6.86" dash picked, the bezel now shows the dash's built-in row of 18 rectangular LEDs above the screen, as on the
-  real 553-112: warning LEDs A and B, two indicator LEDs, the 10 shift lights, two indicator LEDs, then warning LEDs C and D.
-  Hover over an LED to see what it is.
+- With the 6.86" dash picked, the bezel now shows the dash's 14 built-in rectangular LEDs above the screen, placed as in
+  Holley's 553-112 product photo: warning LEDs A and B near the left end, the 10 shift lights in the middle, warning LEDs
+  C and D near the right end. Hover over an LED to see what it is.
   - The shift lights follow the Shift Light settings (Dash setup → Shift Light) and the simulated RPM. The green LEDs
     fill from Min to Warning, the yellow from Warning to Alarm and the red from Alarm to Max; at Max the bar flashes if a
     flash mode is picked. Inverted, Outside in, Drag mode and brightness work.
   - Warning LEDs A-D light in their warning/alarm colors from their own settings. The dash's factory settings use them for
     the left turn input (A), battery voltage (B), coolant temperature (C) and the right turn input (D).
-  - The four indicator LEDs (turn signals, high beam etc.) stay unlit: the dash configuration we have has no settings for them.
   - The lighting is our reading of the settings; Holley's exact behaviour isn't documented in what we have.
 - The 12.3" dash has no built-in LEDs (it uses the separate 553-107 shift light), so nothing changes there.
 
