@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="Pro Dash Layout Builder 4.1 (Dec 2 2026)">
+<meta name="version" content="Pro Dash Layout Builder 4.2 (Dec 2 2026)">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Test site: keep it out of search engines until it goes public. -->
 <meta name="robots" content="noindex, indexifembedded">
@@ -246,7 +246,26 @@ function drawGauge(c,it,editSel){
   }catch(e){}
   if(editSel){const [x,y]=it.pos,[w,h]=it.size;c.save();c.setLineDash([6,4]);c.strokeStyle='#ffff00';c.lineWidth=2;c.strokeRect(x,y,w,h);c.restore();}
 }
-function analog(c,it,v,thin){
+// Thin Analog (gauge type 4), matched to a photo of a real Pro Dash: a square background, a thin outline over the sweep
+// with short inward hooks at both ends, short ticks just inside it, no scale numbers, crown or warning bands, and the value
+// in the middle. The dash's exact drawing is in its compiled program; this follows the photo. A short marker on the
+// outline shows the value (it sits on the start hook at the minimum).
+function thinAnalog(c,it,v){
+  const [x,y]=it.pos,[w,h]=it.size,cx=x+w/2,cy=y+h/2,r=Math.min(w,h)/2,mn=+it.minValue,mx=+it.maxValue,sa=+it.startAngle,ea=+it.endAngle;
+  const ang=val=>(sa+(ea-sa)*clamp((val-mn)/((mx-mn)||1),0,1)-90)*Math.PI/180,P=(a,rad)=>[cx+Math.cos(a)*rad,cy+Math.sin(a)*rad];
+  const fg=argb(it.foreground)||'#fff',bg=argb(it.background),z=zone(it,v),zcol=z===2?fg:(zc(it,z)||fg);
+  if(bg){c.fillStyle=bg;c.fillRect(cx-r,cy-r,2*r,2*r);}
+  const ro=r*.97,lw=Math.max(1.5,r*.012),line=(a,r1,r2,col,wd)=>{const [x1,y1]=P(a,r1),[x2,y2]=P(a,r2);c.strokeStyle=col;c.lineWidth=wd;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();};
+  c.lineCap='butt';c.strokeStyle=fg;c.lineWidth=lw;c.beginPath();c.arc(cx,cy,ro,ang(mn),ang(mx),ea<sa);c.stroke();
+  line(ang(mn),ro,ro-r*.08,fg,lw);line(ang(mx),ro,ro-r*.08,fg,lw);                       // end hooks
+  const segs=Math.max(1,+it.steps||0),minor=Math.max(0,+it.mtics||0),n=segs*(minor+1);
+  for(let i=1;i<n;i++)line(ang(mn+(mx-mn)*i/n),ro-r*.035,ro-r*.09,fg,Math.max(1.5,r*.011)); // ticks
+  if(v>mn)line(ang(v),ro+r*.01,ro-r*.1,zcol,Math.max(3,r*.03));                          // value marker
+  if(T(it.minPeakEnabled)||T(it.maxPeakEnabled)){const p=peak(it,v);if(T(it.maxPeakEnabled)&&p.max>mn)line(ang(p.max),ro,ro-r*.06,'#ff2020',Math.max(2,r*.02));if(T(it.minPeakEnabled))line(ang(p.min),ro,ro-r*.06,'#3a5bff',Math.max(2,r*.02));}
+  if(T(it.numericIndicatorEnabled)){const col=z!==2&&flashOn(it)?(zc(it,z)||fg):fg;txt(c,fmtV(it,v),cx,cy,r*.2,col,'center',500);}
+  if(T(it.displayLabel))txt(c,qs(it.label),cx,cy+r*.28,+it.fontSize>0?+it.fontSize:r*.11,fg,'center',400);
+}
+function analog(c,it,v,thin){if(thin)return thinAnalog(c,it,v);
   const [x,y]=it.pos,[w,h]=it.size,cx=x+w/2,cy=y+h/2,r=Math.min(w,h)/2,mn=+it.minValue,mx=+it.maxValue,sa=+it.startAngle,ea=+it.endAngle;
   const ang=val=>(sa+(ea-sa)*clamp((val-mn)/((mx-mn)||1),0,1)-90)*Math.PI/180;
   const fg=argb(it.foreground)||'#fff',bg=argb(it.background);
@@ -1199,7 +1218,7 @@ function buildToolbar(){const b=(t,fn,cls,title)=>el('button',{class:cls||'',tit
   const live=el('label',{class:'chk'},el('input',{type:'checkbox',checked:engine,onchange:e=>{engine=e.target.checked;}}),'Live data');
   TB.replaceChildren(
     el('div',{class:'row'},el('div',{class:'brand'},el('b',null,'Pro Dash Layout Builder'),el('span',null,'Holley '+sizeName()+' · firmware '+D.version)),
-      el('label',{class:'fld'},'Dash',size),el('label',{class:'fld'},'ECU',ecu),el('label',{class:'fld'},'Screens',tabs),start,el('a',{class:'help',href:'help.html',target:'_blank'},'How to load it into your dash'),el('span',{class:'tip bver',title:'Layout Builder version (see README.md)'},'Version 4.1')),
+      el('label',{class:'fld'},'Dash',size),el('label',{class:'fld'},'ECU',ecu),el('label',{class:'fld'},'Screens',tabs),start,el('a',{class:'help',href:'help.html',target:'_blank'},'How to load it into your dash'),el('span',{class:'tip bver',title:'Layout Builder version (see README.md)'},'Version 4.2')),
     el('div',{class:'row'},
       b('Add gauge',()=>{clearUI();addGauge(640,240);}),b('Add label',()=>{clearUI();addLabel(560,220);}),b('Add switch',()=>{clearUI();addSwitch(540,190);}),b('Background',()=>backgroundLibrary(),'','Holley pictures, plain backgrounds with your own colour, or your own picture'),b('Gauge faces',()=>FP?closeFacePanel():openFacePanel(),'','Design printed gauge faces for this screen'),
       b('Undo',undo,'','Ctrl+Z'),el('span',{class:'sep'}),b('Dash setup (I/O)',()=>{clearUI();dashConfig('Local I/O');},'','Inputs, outputs and the other Dash Configuration settings'),b('Open .ini or backup',()=>openFile(),'','A screen layout (.ini) or a whole dash backup (.tgz) from Backup Configuration'),b('Download this screen',downloadScreen,'pri'),b('Download all screens (.zip)',downloadAll,'pri'),b('Download dash backup (.tgz)',downloadBackup,'pri','Screens + backgrounds + I/O in one file for the dash\'s Restore Configuration'),live),

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Builder version | 4.1 (Dec 2 2026) |
+| Builder version | 4.2 (Dec 2 2026) |
 | Built from firmware | 6.0.269 (update-prodash-6.0.269.bin) |
 | Live page | https://philstubbs.github.io/efi-simulators/prodash-layout-builder/ |
 
@@ -21,6 +21,12 @@ Make your own Pro Dash screens with a mouse: move, resize and add gauges, labels
 - Settings people change are saved only in their own browser.
 
 ## Changes
+### 4.2 (Dec 2 2026)
+- Thin Analog gauges now look like they do on a real Pro Dash (matched to a photo of one): a square background, a thin
+  outline over the sweep with short hooks at both ends, short tick marks just inside it, and the value in the middle,
+  with no scale numbers, crown, warning bands or needle. A short marker on the outline shows the value. Analog gauges
+  are unchanged.
+
 ### 4.1 (Dec 2 2026)
 - With the 6.86" dash picked, the bezel now shows the dash's 14 built-in rectangular LEDs above the screen, placed as in
   Holley's 553-112 product photo: warning LEDs A and B near the left end, the 10 shift lights in the middle, warning LEDs

@@ -9,8 +9,8 @@ so a change pushed here shows on the website within a minute or two.
 | [Sniper 2 EFI handheld (3.5")](sniper2-handheld/) | 1.3 | 2.0.350, dated Dec 9 2024 (tslcd35st_sniper_fw_02_00_0350.fwu) | https://philstubbs.github.io/efi-simulators/sniper2-handheld/ |
 | [Terminator X handheld (3.5")](terminator-x-handheld/) | 1.0 | 3.0.104, dated Apr 4 2025 (TermX.3.0.104.fwu) | https://philstubbs.github.io/efi-simulators/terminator-x-handheld/ |
 | [5" touchscreen dash (553-200)](5in-dash/) | 1.3 | 02.02.057 (tslcd50_02_02_0570.fwu) | https://philstubbs.github.io/efi-simulators/5in-dash/ |
-| [12.3" Pro Dash (553-111)](pro-dash-553-111/) | 1.0 | 6.0.269 (update-prodash-6.0.269.bin) | https://philstubbs.github.io/efi-simulators/pro-dash-553-111/ |
-| [Pro Dash Layout Builder](prodash-layout-builder/) | 4.1 | 6.0.269 (update-prodash-6.0.269.bin) | https://philstubbs.github.io/efi-simulators/prodash-layout-builder/ |
+| [12.3" Pro Dash (553-111)](pro-dash-553-111/) | 1.1 | 6.0.269 (update-prodash-6.0.269.bin) | https://philstubbs.github.io/efi-simulators/pro-dash-553-111/ |
+| [Pro Dash Layout Builder](prodash-layout-builder/) | 4.2 | 6.0.269 (update-prodash-6.0.269.bin) | https://philstubbs.github.io/efi-simulators/prodash-layout-builder/ |
 
 Each folder's README.md has its version, notes and full change history. Releases are tagged `<folder>-v<version>`.
 
