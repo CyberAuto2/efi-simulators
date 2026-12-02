@@ -10,7 +10,8 @@
 Simulator version 1.3 (Dec 1 2026). Built from Holley 5" (553-200) firmware 02.02.057 (file tslcd50_02_02_0570.fwu), which supplies the art, menus and channel list; screen layouts are matched to the 553-200 manual pictures. Values are simulated.
 
 ## Files in this folder
-- `index.html`: the simulator. One self-contained page (HTML, JavaScript and pictures).
+- `index.html`: the EFI System Pro header with the simulator below it. Add `?embed=1` to leave out the header (only works inside efisystempro.com pages).
+- `app.html`: the simulator itself. It only runs inside `index.html`.
 - `README.md`: this file.
 
 ## Notes for the website

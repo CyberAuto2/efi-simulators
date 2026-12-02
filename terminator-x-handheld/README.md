@@ -10,7 +10,8 @@
 Simulator version 1.0 (Nov 30 2026). Terminator X 3.5" handheld simulator (TSLCD35-ST). Built from Holley handheld firmware 3.0.104, dated Apr 4 2025 (file TermX.3.0.104.fwu). Menu text comes from the firmware. Screen artwork comes from Holley's handheld screen captures (manuals 199R11761 and 199R11031); the Terminator X uses the same screen kit as the Sniper with its own header. All values and live data are simulated. Tap a full-screen gauge dash to leave it.
 
 ## Files in this folder
-- `index.html`: the simulator. One self-contained page (HTML, JavaScript and pictures).
+- `index.html`: the EFI System Pro header with the simulator below it. Add `?embed=1` to leave out the header (only works inside efisystempro.com pages).
+- `app.html`: the simulator itself. It only runs inside `index.html`.
 - `README.md`: this file.
 
 ## Notes for the website

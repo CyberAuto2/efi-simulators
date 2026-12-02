@@ -10,7 +10,8 @@
 Simulator version 1.3 (Dec 1 2026). Sniper EFI 3.5" handheld simulator (TSLCD35-ST). Built from Holley handheld firmware 2.0.350, dated Dec 9 2024 (file tslcd35st_sniper_fw_02_00_0350.fwu). Menu text comes from the firmware. Screen artwork, layout and colors come from the screen captures in the Holley manual (199R11031). All values and live data are simulated. Tap a full-screen gauge dash to leave it.
 
 ## Files in this folder
-- `index.html`: the simulator. One self-contained page (HTML, JavaScript and pictures).
+- `index.html`: the EFI System Pro header with the simulator below it. Add `?embed=1` to leave out the header (only works inside efisystempro.com pages).
+- `app.html`: the simulator itself. It only runs inside `index.html`.
 - `README.md`: this file.
 
 ## Notes for the website

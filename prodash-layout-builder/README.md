@@ -10,7 +10,8 @@
 Make your own Pro Dash screens with a mouse: move, resize and add gauges, labels and switches, pick channels, colors and backgrounds (or upload your own picture), then download the layout files and load them into the dash from a USB stick. help.html explains how to load them.
 
 ## Files in this folder
-- `index.html`: the builder page.
+- `index.html`: the EFI System Pro header with the builder below it. Add `?embed=1` to leave out the header (only works inside efisystempro.com pages).
+- `app.html`: the builder itself. It only runs inside `index.html`.
 - `help.html`: how to load the layout into the dash (the builder links to it).
 - `images/` and `content/`: pictures and files the page loads. Keep them next to `index.html`.
 - `README.md`: this file.

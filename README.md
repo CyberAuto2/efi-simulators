@@ -18,8 +18,13 @@ Each folder's README.md has its version, notes and full change history. Releases
 In the blog post editor, add a Page Builder **HTML Code** element (the normal text editor can strip iframes) with:
 
 ```html
-<iframe src="https://simulators.efisystempro.com/<folder>/" loading="lazy" style="width:100%;height:900px;border:0" allow="fullscreen"></iframe>
+<iframe src="https://simulators.efisystempro.com/<folder>/?embed=1" loading="lazy" style="width:100%;height:900px;border:0" allow="fullscreen"></iframe>
 ```
+
+`?embed=1` leaves out the EFI System Pro header, but only when the page is framed by efisystempro.com (the blog post
+already has the header). Opened on its own, or framed by any other site, every page shows the header. Each folder's
+`index.html` is the header page; the simulator itself is `app.html`, which only runs inside it. The header is in
+`efi-header.js` at the top of the repository (one copy for every page).
 
 Magento's Content Security Policy must allow the frame: add `https://simulators.efisystempro.com` to `frame-src` in the
 store's `csp_whitelist.xml`, then flush the cache. The pages here carry `noindex, indexifembedded`, so search engines
