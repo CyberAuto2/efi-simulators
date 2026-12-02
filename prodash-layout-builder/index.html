@@ -345,11 +345,16 @@ function statusLED(c,it,v){const [x,y]=it.pos,[w,h]=it.size,fg=argb(it.foregroun
   const label=T(it.numericIndicatorEnabled)&&binary&&w>=70?stateText(it.channel,v):qs(it.label);txt(c,label,cx,y+ls*.6,ls,'#ddd','center',500);}
 function shade(col){return col.replace(/rgba?\(([^)]+)\)/,(m,a)=>{const p=a.split(',').map(Number);return `rgb(${p[0]*.35|0},${p[1]*.35|0},${p[2]*.35|0})`;});}
 function stateText(ch,v){if(+ch===16)return v?'Closed Loop':'Open Loop';if(+ch===17)return v?'Learning':'Not Learn';return v>=.5?'On':'Off';}
-function rpmBar(c,it,v){ // manual p.26: green to high warning, red to high alarm, 5 blue beyond
-  const [x,y]=it.pos,[w,h]=it.size,mn=+it.minValue,hw=+it.maxNormal||6500,ha=+it.maxCaution||7000;const ng=6,nr=5,nb=5,n=ng+nr+nb,d=Math.min(h*.6,w/n*.8);
-  for(let i=0;i<n;i++){let lit,col;if(i<ng){lit=v>=mn+(hw-mn)*(i+1)/ng*.999;col='#10e010';}else if(i<ng+nr){lit=v>=hw+(ha-hw)*(i-ng)/nr;col='#ff1010';}else{lit=v>=ha;col='#2040ff';}
-    const cx=x+w*(i+.5)/n,cy=y+h*.42,gr=c.createRadialGradient(cx-d*.15,cy-d*.15,d*.05,cx,cy,d/2);gr.addColorStop(0,lit?'#fff':'#333');gr.addColorStop(.4,lit?col:shade(col.replace('#','rgb(').length?hexRgb(col):col));gr.addColorStop(1,lit?shade(hexRgb(col)):'#111');
-    if(lit){c.save();c.shadowColor=col;c.shadowBlur=d*.6;}c.fillStyle=gr;c.beginPath();c.arc(cx,cy,d/2,0,7);c.fill();if(lit)c.restore();}}
+function rpmBar(c,it,v){ // manual p.26: green to high warning, red to high alarm, blue beyond; drawn like a photo of a real dash
+  const [x,y]=it.pos,[w,h]=it.size,mn=+it.minValue||0,mx=+it.maxValue||8000,hw=+it.maxNormal||6500,ha=+it.maxCaution||7000;
+  const n=24,top=Math.max(mx,ha+1),span=(top-mn)||1,ng=clamp(Math.round(n*(hw-mn)/span),2,n-4),nr=clamp(Math.round(n*(ha-hw)/span),1,n-ng-1),nb=n-ng-nr;
+  const d=Math.min(h*.5,w/n*.78),sag=Math.min(h*.22,d*.9),COL=['#22e022','#ff2a1a','#2f5bff'];
+  for(let i=0;i<n;i++){const z=i<ng?0:i<ng+nr?1:2,thr=z===0?mn+(hw-mn)*(i+1)/ng:z===1?hw+(ha-hw)*(i-ng+1)/nr:ha+(top-ha)*(i-ng-nr+1)/nb,lit=v>=thr-1e-9;
+    const t=(i-(n-1)/2)/((n-1)/2),cx=x+w*(i+.5)/n,cy=y+h*.55-sag*(1-t*t),col=COL[z];
+    c.save();
+    if(lit){c.shadowColor=col;c.shadowBlur=d*.7;const gr=c.createRadialGradient(cx-d*.15,cy-d*.15,d*.05,cx,cy,d/2);gr.addColorStop(0,'#fff');gr.addColorStop(.45,col);gr.addColorStop(1,col);c.fillStyle=gr;}
+    else{c.globalAlpha=.22;c.fillStyle=col;}
+    c.beginPath();c.arc(cx,cy,d/2,0,7);c.fill();c.restore();}}
 function hexRgb(h){const n=parseInt(h.slice(1),16);return `rgb(${n>>16},${(n>>8)&255},${n&255})`;}
 function symbol(c,it,v){const [x,y]=it.pos,[w,h]=it.size,z=zone(it,v);const col=z===2?'rgba(120,120,120,.5)':(flashOn(it)?zc(it,z):'rgba(120,120,120,.5)');txt(c,it.label||'⚠',x+w/2,y+h/2,Math.min(h*.7,w/(Math.max(1,(it.label||'').length)*.6)),col,'center',700);}
 function graph(c,it,v){const [x,y]=it.pos,[w,h]=it.size,mn=+it.minValue,mx=+it.maxValue;const k=it;const a=hist[it.label+it.channel]||(hist[it.label+it.channel]=[]);a.push(v);if(a.length>200)a.shift();

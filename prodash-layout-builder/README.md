@@ -22,6 +22,9 @@ Make your own Pro Dash screens with a mouse: move, resize and add gauges, labels
 
 ## Changes
 ### 4.2 (Dec 2 2026)
+- The RPM Bar gauge now shows (before, only its selection box appeared because of a drawing error). It's drawn like
+  the dash: a gently arched row of 24 round LEDs that light left to right with RPM, green up to the high warning, red
+  up to the high alarm and blue beyond; unlit LEDs stay faintly visible in their own color.
 - Thin Analog gauges now look like they do on a real Pro Dash (matched to a photo of one): a square background, a thin
   outline over the sweep with short hooks at both ends, short tick marks just inside it, and the value in the middle,
   with no scale numbers, crown, warning bands or needle. A short marker on the outline shows the value. Analog gauges
