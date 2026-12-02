@@ -6,11 +6,11 @@ so a change pushed here shows on the website within a minute or two.
 
 | Page | Version | Built from firmware | Live page |
 |---|---|---|---|
-| [Sniper 2 EFI handheld (3.5")](sniper2-handheld/) | 1.3 | 2.0.350, dated Dec 9 2024 (tslcd35st_sniper_fw_02_00_0350.fwu) | https://cyberspaceauto.github.io/efi-simulators/sniper2-handheld/ |
-| [Terminator X handheld (3.5")](terminator-x-handheld/) | 1.0 | 3.0.104, dated Apr 4 2025 (TermX.3.0.104.fwu) | https://cyberspaceauto.github.io/efi-simulators/terminator-x-handheld/ |
-| [5" touchscreen dash (553-200)](5in-dash/) | 1.3 | 02.02.057 (tslcd50_02_02_0570.fwu) | https://cyberspaceauto.github.io/efi-simulators/5in-dash/ |
-| [12.3" Pro Dash (553-111)](pro-dash-553-111/) | 1.1 | 6.0.269 (update-prodash-6.0.269.bin) | https://cyberspaceauto.github.io/efi-simulators/pro-dash-553-111/ |
-| [Pro Dash Layout Builder](prodash-layout-builder/) | 4.2 | 6.0.269 (update-prodash-6.0.269.bin) | https://cyberspaceauto.github.io/efi-simulators/prodash-layout-builder/ |
+| [Sniper 2 EFI handheld (3.5")](sniper2-handheld/) | 1.3 | 2.0.350, dated Dec 9 2024 (tslcd35st_sniper_fw_02_00_0350.fwu) | https://simulators.efisystempro.com/sniper2-handheld/ |
+| [Terminator X handheld (3.5")](terminator-x-handheld/) | 1.0 | 3.0.104, dated Apr 4 2025 (TermX.3.0.104.fwu) | https://simulators.efisystempro.com/terminator-x-handheld/ |
+| [5" touchscreen dash (553-200)](5in-dash/) | 1.3 | 02.02.057 (tslcd50_02_02_0570.fwu) | https://simulators.efisystempro.com/5in-dash/ |
+| [12.3" Pro Dash (553-111)](pro-dash-553-111/) | 1.1 | 6.0.269 (update-prodash-6.0.269.bin) | https://simulators.efisystempro.com/pro-dash-553-111/ |
+| [Pro Dash Layout Builder](prodash-layout-builder/) | 4.2 | 6.0.269 (update-prodash-6.0.269.bin) | https://simulators.efisystempro.com/prodash-layout-builder/ |
 
 Each folder's README.md has its version, notes and full change history. Releases are tagged `<folder>-v<version>`.
 
@@ -18,10 +18,10 @@ Each folder's README.md has its version, notes and full change history. Releases
 In the blog post editor, add a Page Builder **HTML Code** element (the normal text editor can strip iframes) with:
 
 ```html
-<iframe src="https://cyberspaceauto.github.io/efi-simulators/<folder>/" loading="lazy" style="width:100%;height:900px;border:0" allow="fullscreen"></iframe>
+<iframe src="https://simulators.efisystempro.com/<folder>/" loading="lazy" style="width:100%;height:900px;border:0" allow="fullscreen"></iframe>
 ```
 
-Magento's Content Security Policy must allow the frame: add `https://cyberspaceauto.github.io` to `frame-src` in the
+Magento's Content Security Policy must allow the frame: add `https://simulators.efisystempro.com` to `frame-src` in the
 store's `csp_whitelist.xml`, then flush the cache. The pages here carry `noindex, indexifembedded`, so search engines
 don't list the GitHub copies on their own but count them as part of the blog post that embeds them.
 

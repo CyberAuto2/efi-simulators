@@ -4,7 +4,7 @@
 |---|---|
 | Builder version | 4.2 (Dec 2 2026) |
 | Built from firmware | 6.0.269 (update-prodash-6.0.269.bin) |
-| Live page | https://cyberspaceauto.github.io/efi-simulators/prodash-layout-builder/ |
+| Live page | https://simulators.efisystempro.com/prodash-layout-builder/ |
 
 ## What it does
 Make your own Pro Dash screens with a mouse: move, resize and add gauges, labels and switches, pick channels, colors and backgrounds (or upload your own picture), then download the layout files and load them into the dash from a USB stick. help.html explains how to load them.
