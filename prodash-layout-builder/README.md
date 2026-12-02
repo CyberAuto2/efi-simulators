@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Builder version | 4.0 (Dec 1 2026) |
+| Builder version | 4.1 (Dec 2 2026) |
 | Built from firmware | 6.0.269 (update-prodash-6.0.269.bin) |
 | Live page | https://philstubbs.github.io/efi-simulators/prodash-layout-builder/ |
 
@@ -21,6 +21,16 @@ Make your own Pro Dash screens with a mouse: move, resize and add gauges, labels
 - Settings people change are saved only in their own browser.
 
 ## Changes
+### 4.1 (Dec 2 2026)
+- With the 6.86" dash picked, the bezel now shows the dash's built-in LED strip above the screen: warning LEDs A and B,
+  the 10 shift lights, then warning LEDs C and D, as on the real 553-112.
+  - The shift lights follow the Shift Light settings (Dash setup → Shift Light) and the simulated RPM. The green LEDs
+    fill from Min to Warning, the yellow from Warning to Alarm and the red from Alarm to Max; at Max the bar flashes if a
+    flash mode is picked. Inverted, Outside in and Drag mode work, and so does brightness.
+  - Warning LEDs A-D light in their warning/alarm colors from their own channel and settings.
+  - This is our reading of the settings; Holley's exact lighting behaviour isn't documented in what we have.
+- The 12.3" dash has no built-in LEDs (it uses the separate 553-107 shift light), so nothing changes there.
+
 ### 4.0 (Dec 1 2026)
 - Same builder as zip V4 (Nov 30 2026). It's now published from GitHub, with the version shown in the toolbar and on the help page.
 - The help page names the Pro Dash firmware it was built from: 6.0.269.
