@@ -106,8 +106,25 @@
     page: function (src) {
       var q = new URLSearchParams(location.search);
       var embedded = q.has(EMBED) && SITES.indexOf(framedBy()) >= 0;
-      if (!embedded) header();
-      document.getElementById('sim').src = src + location.hash;
+      var sim = document.getElementById('sim');
+      if (!embedded) {
+        header();
+        /* the header scrolls away first: while any of it is still showing, the mouse wheel over the simulator scrolls
+           the page (not the simulator) until the simulator reaches the top of the window */
+        sim.addEventListener('load', function () {
+          try {
+            sim.contentWindow.addEventListener('wheel', function (e) {
+              if (e.ctrlKey || e.deltaY <= 0) return;
+              var top = sim.getBoundingClientRect().top;
+              if (top < 1) return;
+              e.preventDefault();
+              var px = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1);
+              window.scrollBy(0, Math.min(top, px));
+            }, { passive: false });
+          } catch (er) {}
+        });
+      }
+      sim.src = src + location.hash;
     },
     /* plain pages (list page, help page): always the header */
     header: header
