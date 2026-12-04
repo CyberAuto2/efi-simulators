@@ -2,12 +2,12 @@
 
 | | |
 |---|---|
-| Simulator version | 1.1 (Dec 4 2026) |
+| Simulator version | 1.2 (Dec 4 2026) |
 | Built from firmware | 6.0.203 (fw-dash-6.0.203.tgz) |
 | Live page | https://simulators.efisystempro.com/7in-digital-dash/ |
 
 ## Note shown under the simulator
-Simulator version 1.1 (Dec 4 2026). Holley EFI 7" Digital Dash simulator (800 x 480 touchscreen). Built from Holley Digital Dash firmware 6.0.203 (file fw-dash-6.0.203.tgz; the dash's About page shows it as "SW version 6.0 build 203"), which supplies the factory screens (EFI connected and standalone), backgrounds, menu art, channel list and the ECU tuning menu tree. The menus follow the dash program and the screenshots in Holley's Digital Dash user manual; gauge drawing, live data and anything the firmware doesn't spell out are approximations. Use the Configuration menu's Standalone Mode box to switch between the EFI and standalone screens. Your changes are saved in this browser. "USB" in the simulator means your computer: exports download a real layout file and imports read one. Tap the dash for its buttons (Menu, Next, Prev, Record, Playback); like the real dash, it doesn't use swipes.
+Simulator version 1.2 (Dec 4 2026). Holley EFI 7" Digital Dash simulator (800 x 480 touchscreen). Built from Holley Digital Dash firmware 6.0.203 (file fw-dash-6.0.203.tgz; the dash's About page shows it as "SW version 6.0 build 203"), which supplies the factory screens (EFI connected and standalone), backgrounds, menu art, channel list and the ECU tuning menu tree. The menus follow the dash program and the screenshots in Holley's Digital Dash user manual; gauge drawing, live data and anything the firmware doesn't spell out are approximations. Use the Configuration menu's Standalone Mode box to switch between the EFI and standalone screens. Your changes are saved in this browser. "USB" in the simulator means your computer: exports download a real layout file and imports read one. Tap the dash for its buttons (Menu, Next, Prev, Record, Playback); like the real dash, it doesn't use swipes.
 
 ## Files in this folder
 - `index.html`: the EFI System Pro header with the simulator below it. Add `?embed=1` to leave out the header (only works inside efisystempro.com pages).
@@ -27,6 +27,10 @@ Build: `py -3 -I src\build.py <unpacked fw-dash-6.0.203 folder>` writes `dash7.h
 The unpacked folder comes from `fw-dash-6.0.203.tgz` in Holley's `techlibrary_digdash_6_0_203.zip` (Downloads).
 Edit `src\app.html` (the page) and `src\build.py` (the data), never `dash7.html`.
 `tools\sheet.html` draws the factory screens four at a time for checking (not part of the simulator).
+
+### 1.2 (Dec 4 2026)
+- Fixed: tapping the screen did nothing (no Menu/Next/Prev buttons, no customize taps). A line the screen taps rely on
+  was lost in 1.1.
 
 ### 1.1 (Dec 4 2026)
 Checked against Holley's Digital Dash user manual (its screenshots) and changed to match:
